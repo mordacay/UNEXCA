@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Carrera;
 use Illuminate\Http\Request;
+use App\Services\AlertService;
 
 class CarrerasController extends Controller
 {
@@ -12,10 +13,10 @@ class CarrerasController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {   
-        $carreras = Carrera::orderBy('id','desc')
-        ->get();
-        return view('admin.carreras.index',compact('carreras'));
+    {
+        $carreras = Carrera::orderBy('id', 'desc')
+            ->get();
+        return view('admin.carreras.index', compact('carreras'));
     }
 
     /**
@@ -38,9 +39,9 @@ class CarrerasController extends Controller
 
         Carrera::create($data);
 
-        
+        AlertService::success('Guardado', 'El PNF fue registrado exitosamente.');
 
-        return redirect()->route('admin.carreras.index')->with('success', 'Carrera creada exitosamente.');
+        return redirect()->route('admin.carreras.index');
     }
 
     /**
@@ -56,7 +57,7 @@ class CarrerasController extends Controller
      */
     public function edit(Carrera $carrera)
     {
-        //
+        return view('admin.carreras.edit', compact('carrera'));  
     }
 
     /**
@@ -64,7 +65,16 @@ class CarrerasController extends Controller
      */
     public function update(Request $request, Carrera $carrera)
     {
-        //
+        $data = $request->validate([
+            'nombre' => 'required|string|min:3|max:255',
+            'descripcion' => 'nullable|string|max:1000',
+        ]);
+
+        $carrera->update($data);
+
+        AlertService::success('Actualizado', 'El PNF fue actualizado exitosamente.');
+
+        return redirect()->route('admin.carreras.index');
     }
 
     /**
@@ -72,6 +82,10 @@ class CarrerasController extends Controller
      */
     public function destroy(Carrera $carrera)
     {
-        //
+        $carrera->delete();
+
+        AlertService::success('Eliminado', 'El PNF fue eliminado exitosamente.');
+
+        return redirect()->route('admin.carreras.index');
     }
 }

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Carrera;
+use App\Models\Teacher;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -26,5 +27,6 @@ class DatabaseSeeder extends Seeder
         );
 
         Carrera::factory(5)->create();
+        Teacher::factory(20)->create();
     }
 }

@@ -22,17 +22,23 @@
 
             @csrf
 
-            <flux:input label="Nombre" name="nombre" placeholder="Escriba el nombre del PNF" value="{{ old('name')}}"
-            class="mb-4">
+            <flux:input label="Nombre" name="nombre" placeholder="Escriba el nombre del PNF" value="{{ old('name') }}"
+                class="mb-4">
             </flux:input>
 
-            <flux:textarea rows="auto" label="Descripción" name="descripcion" value="{{ old('descripcion')}}" 
-            placeholder="Escriba una pequeña descripción del PNF"/>
+            <flux:textarea 
+            name="descripcion" 
+            label="Descripción" 
+            rows="auto" 
+            placeholder="Escriba una pequeña descripción del PNF">
+                {{ old('descripcion') }}
+            </flux:textarea>
+
 
             <div class="flex justify-end mb-4">
                 <button type="submit" class="button-primary mt-4">
-                Enviar
-            </button>
+                    Enviar
+                </button>
 
             </div>
 

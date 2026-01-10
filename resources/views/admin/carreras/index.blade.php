@@ -10,7 +10,7 @@
             </flux:breadcrumbs.item>
         </flux:breadcrumbs>
 
-        <a href="{{route('admin.carreras.create')}}" class="btn btn-blue text-xs">Nuevo</a>
+        <a href="{{ route('admin.carreras.create') }}" class="btn btn-blue text-xs">Nuevo</a>
     </div>
 
     <div class="mt-8 flex h-full w-full flex-1 flex-col gap-4 rounded-xl">
@@ -26,10 +26,10 @@
                             ID
                         </th>
                         <th scope="col" class="px-6 py-3 font-medium">
-                            Name
+                            NAME
                         </th>
                         <th scope="col" class="px-6 py-3 font-medium">
-                            Edit
+                            EDIT
                         </th>
                     </tr>
                 </thead>
@@ -44,8 +44,18 @@
                             </td>
 
                             <td class="px-6 py-4">
-                                <a href="#" class="btn btn-orange text-xs">Edit</a>
-                                <a href="#" class="btn btn-red text-xs">Delet</a>
+                                <div class="flex space-x-2">
+                                    <a href="{{ route('admin.carreras.edit', $carrera) }}"
+                                        class="btn btn-orange text-xs">Editar</a>
+                                    <form class="delete-form" action="{{ route('admin.carreras.destroy', $carrera) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button class="btn btn-red text-xs">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
@@ -53,7 +63,33 @@
             </table>
         </div>
 
-
-
     </div>
+
+
 </x-layouts.app>
+
+@push('js')
+    <script>
+        const forms = document.querySelectorAll('.delete-form');
+
+        forms.forEach(form => {
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                Swal.fire({
+                    title: '¿Estás seguro?',
+                    text: "¡Esta acción no se puede deshacer!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>

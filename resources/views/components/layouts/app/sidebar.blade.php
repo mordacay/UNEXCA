@@ -17,8 +17,8 @@
             [
                 'name' => 'Gestión de Profesores',
                 'icon' => 'user-circle',
-                'url' => route('admin.dashboard'),
-                'current' => request()->routeIs('admin.dashboard'),
+                'url' => route('admin.teachers.index'),
+                'current' => request()->routeIs('admin.teachers.*'),
             ],
             [
                 'name' => 'Gestión de Inscripción',
@@ -184,15 +184,8 @@
 
     @fluxScripts
 
-    @if(session('success'))
-<script>
-    Swal.fire({
-        icon: 'success',
-        title: '¡Éxito!',
-        text: '{{ session('success') }}',
-    });
-</script>
-@endif
+ 
+
 
 </body>
 

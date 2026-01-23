@@ -35,8 +35,8 @@
             [
                 'name' => 'Gestión de Materias',
                 'icon' => 'clipboard-document-list',
-                'url' => route('admin.dashboard'),
-                'current' => request()->routeIs('admin.dashboard'),
+                'url' => route('admin.subjects.index'),
+                'current' => request()->routeIs('admin.subjects.*'),
             ],
             [
                 'name' => 'Reportes',
@@ -182,11 +182,17 @@
 
     {{ $slot }}
 
+   
     @fluxScripts
 
- 
-
-
+    <script>
+        document.addEventListener('livewire:navigated', () => {
+            if (window.Flux) {
+                Flux.init()
+                Flux.sidebar?.close?.()
+            }
+        })
+    </script>
 </body>
 
 </html>

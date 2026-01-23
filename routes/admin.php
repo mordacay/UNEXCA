@@ -2,16 +2,23 @@
 
 use App\Http\Controllers\Admin\CarrerasController;
 use App\Http\Controllers\Admin\TeacherController;
+use App\Http\Controllers\Admin\SubjectController;
+use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return 'Admin Dashboard';
-})->name('dashboard');
 
+    
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
+    // Carreras
+    Route::resource('carreras', CarrerasController::class);
 
-Route::resource('carreras', CarrerasController::class);
+    // Teachers
+    Route::resource('teachers', TeacherController::class);
 
-Route::resource('teachers', TeacherController::class);
+    // Subjects
+    Route::resource('subjects', SubjectController::class);
 
 

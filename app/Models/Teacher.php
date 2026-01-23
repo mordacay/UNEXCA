@@ -11,13 +11,12 @@ class Teacher extends Model
     use HasFactory;
 
     protected $fillable = [
-        'nombre',
-        'apellido',
-        'email',
+        'user_id',
         'cedula_tipo',
         'cedula_numero',
         'telefono_codigo',
         'telefono_numero',
+        'is_active',
     ];
 
     protected $appends = ['cedula_completa', 'telefono_completo'];
@@ -31,5 +30,31 @@ class Teacher extends Model
     {
         return "{$this->telefono_codigo}{$this->telefono_numero}";
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    // Accesor para mostrar nombre completo
+    public function getFullNameAttribute()
+    {
+        return $this->user->name . ' ' . $this->user->apellido;
+    }
+
+    // Accesor para mostrar estado
+    public function getStatusLabelAttribute()
+    {
+        return $this->is_active ? 'Activo' : 'Inactivo';
+    }
+    protected static function booted()
+    {
+        static::deleting(function ($teacher) {
+            if ($teacher->user) {
+                $teacher->user->delete();
+            }
+        });
+    }
+
 }
 

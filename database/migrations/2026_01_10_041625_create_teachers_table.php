@@ -13,20 +13,26 @@ return new class extends Migration
 {
     Schema::create('teachers', function (Blueprint $table) {
         $table->id();
-        $table->string('nombre');
-        $table->string('apellido');
-        $table->string('email')->unique();
-        $table->char('cedula_tipo', 1);   // Debe estar definido antes del unique
+
+        // RELACIÓN OBLIGATORIA
+        $table->foreignId('user_id')
+              ->constrained()
+              ->cascadeOnDelete()
+              ->unique();
+
+        $table->string('cedula_tipo', 1);
         $table->string('cedula_numero');
-        $table->string('telefono_codigo', 5);
-        $table->string('telefono_numero', 15);
-        $table->boolean('is_active')->default(false);
+
+        $table->string('telefono_codigo', 4);
+        $table->string('telefono_numero', 7);
+
+        $table->boolean('is_active')->default(true);
         $table->timestamps();
 
-        // Índice único compuesto
         $table->unique(['cedula_tipo', 'cedula_numero']);
     });
 }
+
 
 
     /**

@@ -49,7 +49,7 @@ class CarrerasController extends Controller
      */
     public function show(Carrera $carrera)
     {
-        //
+        return view('admin.carreras.show', compact('carrera'));
     }
 
     /**
